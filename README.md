@@ -36,7 +36,15 @@ The app never guesses at a wireless configuration protocol. Configuration contro
 
 ## Screenshots
 
-Screenshots will be added as the public project evolves. See [`screenshots/README.md`](screenshots/README.md) for safe capture guidance.
+| Home | Devices |
+| --- | --- |
+| ![EVOWORKS Control home screen](screenshots/home.png) | ![Detected EVO80 device](screenshots/devices.png) |
+| Keymap | Lighting |
+| ![EVO80 keymap editor](screenshots/keymap.png) | ![EVO80 lighting studio](screenshots/lighting.png) |
+| Profiles | |
+| ![Local profiles screen](screenshots/profiles.png) | |
+
+See [`screenshots/README.md`](screenshots/README.md) for safe capture guidance.
 
 ## Build from source
 
@@ -47,7 +55,7 @@ Requirements:
 - [Inno Setup 6](https://jrsoftware.org/isinfo.php) only when building the installer
 
 ```powershell
-git clone https://github.com/YOUR-ACCOUNT/evoworks-control.git
+git clone https://github.com/devclinic/evoworks-control.git
 cd evoworks-control
 .\build\Build-Release.ps1
 .\build\Test-Beta.ps1 -SkipInstallerChecks

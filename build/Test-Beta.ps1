@@ -2,7 +2,8 @@
 param(
     [switch]$RequireWiredEvo80,
     [switch]$TestStartupIntegration,
-    [switch]$SkipInstallerChecks
+    [switch]$SkipInstallerChecks,
+    [switch]$SkipLiveDeviceChecks
 )
 
 $ErrorActionPreference = 'Stop'
@@ -70,17 +71,25 @@ finally {
     $archive.Dispose()
 }
 
-[void][Reflection.Assembly]::LoadFrom($releaseExe)
-$detector = New-Object Evoworks.Control.Services.DeviceDetector
-$devices = @($detector.Scan())
-$wired = $devices | Where-Object { $_.IsWiredConfigurationEligible } | Select-Object -First 1
-if ($null -eq $wired) {
-    Assert-Condition (-not $RequireWiredEvo80) 'No direct wired EVO80 is attached; live HID smoke test was skipped.'
+if ($SkipLiveDeviceChecks) {
+    Write-Host 'PASS: Live HID smoke test was skipped by request.'
+}
+elseif ($PSVersionTable.PSEdition -ne 'Desktop') {
+    Assert-Condition (-not $RequireWiredEvo80) 'Live HID smoke test was skipped because Windows PowerShell is required for .NET Framework device probing.'
 }
 else {
-    $via = New-Object Evoworks.Control.Services.ViaProtocol
-    $handshake = $via.TryHandshake($wired)
-    Assert-Condition $handshake.IsSuccess ('Direct wired EVO80 VIA handshake succeeds (protocol ' + $handshake.ProtocolVersion + ').')
+    [void][Reflection.Assembly]::LoadFrom($releaseExe)
+    $detector = New-Object Evoworks.Control.Services.DeviceDetector
+    $devices = @($detector.Scan())
+    $wired = $devices | Where-Object { $_.IsWiredConfigurationEligible } | Select-Object -First 1
+    if ($null -eq $wired) {
+        Assert-Condition (-not $RequireWiredEvo80) 'No direct wired EVO80 is attached; live HID smoke test was skipped.'
+    }
+    else {
+        $via = New-Object Evoworks.Control.Services.ViaProtocol
+        $handshake = $via.TryHandshake($wired)
+        Assert-Condition $handshake.IsSuccess ('Direct wired EVO80 VIA handshake succeeds (protocol ' + $handshake.ProtocolVersion + ').')
+    }
 }
 
 if ($TestStartupIntegration) {

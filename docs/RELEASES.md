@@ -12,7 +12,7 @@ The beta begins at `0.1.0-beta.1`. Every distributable must be built from a tagg
 
 ## Release checklist
 
-1. Review `git status` and commit source changes on a `codex/` branch.
+1. Review `git status`, commit source changes on a dedicated branch, and open a pull request.
 2. Build the Release configuration.
 3. Run `build\Test-Beta.ps1 -TestStartupIntegration`; add `-RequireWiredEvo80` when the direct wired EVO80 is attached.
 4. Build the setup executable and test install, in-place update, and uninstall in a disposable environment. Confirm uninstall removes `%LOCALAPPDATA%\EVOWORKS Control`.
