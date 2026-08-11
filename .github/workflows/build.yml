@@ -1,0 +1,37 @@
+name: Build and validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build portable beta
+        shell: pwsh
+        run: .\build\Build-Release.ps1
+
+      - name: Run source and portable checks
+        shell: pwsh
+        run: .\build\Test-Beta.ps1 -SkipInstallerChecks
+
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: evoworks-control-portable-${{ github.sha }}
+          path: |
+            EvoworksControl-Beta.exe
+            EvoworksControl-Beta-portable.zip
+          if-no-files-found: error
+          retention-days: 14

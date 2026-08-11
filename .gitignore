@@ -1,0 +1,28 @@
+# Build output and distributable artifacts
+bin/
+obj/
+artifacts/
+*.exe
+*.msi
+*.zip
+*.pdb
+
+# Local application, IDE, and editor state
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+.vscode/
+
+# Local logs, settings, and temporary files
+*.log
+*.tmp
+settings.json
+profiles.json
+Logs/
+
+# OS metadata
+Thumbs.db
+Desktop.ini

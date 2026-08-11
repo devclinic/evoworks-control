@@ -1,0 +1,18 @@
+[
+  {
+    "model": "EVO80",
+    "aliases": ["EVO80", "EV080"],
+    "usbCandidates": [
+      { "vid": "36B0", "pid": "3002", "transport": "2.4-ghz-receiver", "confidence": "verified-live-windows-pnp" },
+      { "vid": "36B0", "pid": "300E", "transport": "wired-usb-via-v3", "confidence": "vendor-via-definition" }
+    ],
+    "capabilities": ["keymap", "layers", "macros", "rgb-matrix", "profiles"],
+    "stockConfiguration": "wired-300e-only-pending-verification",
+    "definition": {
+      "file": "EVO80_0924.json",
+      "source": "https://cdn.shopify.com/s/files/1/0835/9706/6540/files/EVO80_0924.JSON?v=1727727415",
+      "sha256": "A97D6669147FD9A3A68D20A0E8245AC34E3103AE1E31E9023C34F8FE87F7B2C0",
+      "retrieved": "2026-08-10"
+    }
+  }
+]

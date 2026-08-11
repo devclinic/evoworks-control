@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="EVOWORKS Control">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172334"/>
+      <stop offset="1" stop-color="#091019"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5DF9D0"/>
+      <stop offset="1" stop-color="#21C8F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#surface)" stroke="#2B4258" stroke-width="8"/>
+  <path d="M76 56h112v31h-75v25h62v31h-62v26h75v31H76z" fill="url(#accent)"/>
+  <rect x="76" y="190" width="112" height="12" rx="6" fill="#FFFFFF" opacity=".3"/>
+</svg>

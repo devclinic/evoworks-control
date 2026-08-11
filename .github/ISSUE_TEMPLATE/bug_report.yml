@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible EVOWORKS Control problem
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include serial numbers, full diagnostic logs, firmware dumps, or proprietary vendor files.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "0.1.0-beta.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Keyboard model
+      options:
+        - EVO80
+        - Another EVOWORKS model
+        - No keyboard connected
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - Direct USB/cable
+        - 2.4 GHz receiver
+        - Bluetooth
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: Tell us exactly what you did and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics (optional)
+      description: Paste only the relevant lines; remove personal paths and identifiers.

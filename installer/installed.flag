@@ -1,0 +1,2 @@
+This file is intentionally installed only by EVOWORKS Control Setup.
+It lets the application distinguish an installed build from a portable build for tray behaviour.
